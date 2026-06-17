@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 import Sidebar from './Sidebar';
+import ReminderToast from './ReminderToast';
 
 interface LayoutProps {
   children: ReactNode;
@@ -12,6 +13,7 @@ export default function Layout({ children }: LayoutProps) {
       <main className="flex-1 ml-64">
         <div className="p-8">{children}</div>
       </main>
+      <ReminderToast />
     </div>
   );
 }

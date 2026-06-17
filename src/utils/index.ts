@@ -94,3 +94,48 @@ export function getInitials(name: string): string {
   if (!name) return '';
   return name.charAt(0);
 }
+
+export function formatCurrency(value: number): string {
+  if (!value || isNaN(value)) return '¥0';
+  return '¥' + value.toLocaleString('zh-CN');
+}
+
+export function formatPercent(value: number): string {
+  if (!value || isNaN(value)) return '0.0%';
+  return (value * 100).toFixed(1) + '%';
+}
+
+export function exportToCSV(data: any[], filename: string): void {
+  if (!data || data.length === 0) {
+    alert('没有可导出的数据');
+    return;
+  }
+
+  const headers = Object.keys(data[0]);
+  const csvContent = [
+    headers.join(','),
+    ...data.map((row) =>
+      headers
+        .map((h) => {
+          let value = row[h] ?? '';
+          if (typeof value === 'string' && (value.includes(',') || value.includes('"') || value.includes('\n'))) {
+            value = '"' + value.replace(/"/g, '""') + '"';
+          }
+          return value;
+        })
+        .join(',')
+    ),
+  ].join('\n');
+
+  const BOM = '\uFEFF';
+  const blob = new Blob([BOM + csvContent], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  const url = URL.createObjectURL(blob);
+  link.setAttribute('href', url);
+  link.setAttribute('download', filename);
+  link.style.visibility = 'hidden';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}

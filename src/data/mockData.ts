@@ -94,6 +94,19 @@ visitors.forEach((visitor, visitorIndex) => {
     
     const visitTime = randomDateWithinDays(i === 0 ? 30 : 20);
     
+    const dealAmount = status === 'converted'
+      ? Math.floor(Math.random() * 200000) + 30000
+      : undefined;
+    const dealTime = status === 'converted'
+      ? new Date(new Date(visitTime).getTime() + Math.random() * 7 * 24 * 60 * 60 * 1000).toISOString()
+      : undefined;
+    const dealNotes = status === 'converted'
+      ? ['购买旗舰套餐', '基础版+扩展服务', '企业定制方案', '年度VIP会员', '全套产品组合'][Math.floor(Math.random() * 5)]
+      : undefined;
+    const lostReason = status === 'lost'
+      ? ['价格过高', '选择竞品', '需求不符', '预算不足', '联系不上'][Math.floor(Math.random() * 5)]
+      : undefined;
+    
     visitRecords.push({
       id: visitId,
       visitorId: visitor.id,
@@ -103,6 +116,10 @@ visitors.forEach((visitor, visitorIndex) => {
       status,
       intentionLevel,
       notes: '',
+      dealAmount,
+      dealTime,
+      dealNotes,
+      lostReason,
     });
 
     if (status !== 'pending') {

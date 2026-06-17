@@ -6,6 +6,11 @@ export type VisitStatus = 'pending' | 'following' | 'converted' | 'lost';
 
 export type IntentionLevel = 'A' | 'B' | 'C' | 'D';
 
+export interface DateRange {
+  start: string;
+  end: string;
+}
+
 export interface Visitor {
   id: string;
   name: string;
@@ -22,6 +27,10 @@ export interface VisitRecord {
   status: VisitStatus;
   intentionLevel?: IntentionLevel;
   notes?: string;
+  dealAmount?: number;
+  dealTime?: string;
+  dealNotes?: string;
+  lostReason?: string;
 }
 
 export interface FollowUpRecord {
@@ -50,6 +59,7 @@ export interface Reminder {
   isCompleted: boolean;
   createdAt: string;
   note?: string;
+  snoozeUntil?: string;
 }
 
 export interface VisitorWithVisits extends Visitor {
@@ -71,6 +81,8 @@ export interface ConsultantStats {
   conversionRate: number;
   pendingCount: number;
   followingCount: number;
+  lostCount: number;
+  totalDealAmount: number;
 }
 
 export interface OverviewStats {
@@ -80,6 +92,8 @@ export interface OverviewStats {
   conversionRate: number;
   pendingFollowUps: number;
   convertedCount: number;
+  totalDealAmount: number;
+  lostCount: number;
 }
 
 export interface PurposeDistribution {
@@ -91,4 +105,5 @@ export interface PurposeDistribution {
 export interface DailyVisitData {
   date: string;
   count: number;
+  converted: number;
 }
